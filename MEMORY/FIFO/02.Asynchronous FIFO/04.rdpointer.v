@@ -19,8 +19,8 @@ end
   always @(*) begin
     grptr_next[3]=brptr_next[3];
     grptr_next[2]=brptr_next[3]^brptr_next[2];
-    grptr_next[1]=brptr_next[3]^brptr_next[2]^brptr_next[1];
-    grptr_next[0]=brptr_next[3]^brptr_next[2]^brptr_next[1]^brptr_next[0];
+    grptr_next[1]=brptr_next[2]^brptr_next[1];
+    grptr_next[0]=brptr_next[1]^brptr_next[0];
   end
   assign empty_next=grptr_next==gptr_syn;
   always @(posedge rclk or negedge rst_n) begin
@@ -29,8 +29,7 @@ end
       empty<=1'b1;
     end
     else begin
-      if(renb && !empty) 
-        brptr<=brptr_next;
+      brptr<=brptr_next;
       empty<=empty_next;
       
     end
