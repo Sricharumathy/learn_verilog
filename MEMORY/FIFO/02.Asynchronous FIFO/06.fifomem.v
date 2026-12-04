@@ -20,4 +20,3 @@ module fifomem(
     end
   end
 endmodule
-  
