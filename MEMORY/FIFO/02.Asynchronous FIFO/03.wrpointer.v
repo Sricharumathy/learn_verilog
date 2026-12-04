@@ -21,8 +21,8 @@ end
   always @(*) begin
     gwptr_next[3]=bwptr_next[3];
     gwptr_next[2]=bwptr_next[3]^bwptr_next[2];
-    gwptr_next[1]=bwptr_next[3]^bwptr_next[2]^bwptr_next[1];
-    gwptr_next[0]=bwptr_next[3]^bwptr_next[2]^bwptr_next[1]^bwptr_next[0];
+    gwptr_next[1]=bwptr_next[2]^bwptr_next[1];
+    gwptr_next[0]=bwptr_next[1]^bwptr_next[0];
   end
   
    assign full_next=(gwptr_next[3:2]== ~gptr_syn[3:2])&&(gwptr_next[1:0]==gptr_syn[1:0]);
@@ -33,8 +33,7 @@ end
       full<=1'b0;
     end
     else begin
-      if(wenb && !full)
-        bwptr<=bwptr_next;
+      bwptr<=bwptr_next;
       full<=full_next;
             
     end
