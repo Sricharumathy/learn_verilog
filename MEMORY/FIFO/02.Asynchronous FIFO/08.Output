@@ -1,0 +1,37 @@
+[2026-12-11 07:05:35 UTC] xrun -Q -unbuffered '-timescale' '1ns/1ns' '-sysv' '-access' '+rw' design.sv testbench.sv  
+TOOL:	xrun	25.03-s001: Started on Dec 11, 2026 at 02:05:36 EST
+xrun: 25.03-s001: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+	Top level design units:
+		tb
+Loading snapshot worklib.tb:sv .................... Done
+xcelium> source /xcelium25.03/tools/xcelium/files/xmsimrc
+xcelium> run
+Reset is Activated 0
+Reset is DeActivated 30
+Pass: FIFO RESET SUCCESSFUL
+Write: data=7 , full=0
+Write: data=8 , full=0
+Write: data=9 , full=0
+Write: data=10 , full=0
+Write: data=11 , full=0
+Write: data=12 , full=0
+Write: data=13 , full=0
+Write: data=14 , full=1
+Full DETECTED
+READ: data=7 , empty=0
+READ: data=8 , empty=0
+READ: data=9 , empty=0
+READ: data=10 , empty=0
+READ: data=11 , empty=0
+READ: data=12 , empty=0
+READ: data=13 , empty=0
+READ: data=14 , empty=1
+EMPTY DETECTED
+Simulation complete via $finish(1) at time 601 NS + 0
+./testbench.sv:79     $finish;
+xcelium> exit
+TOOL:	xrun	25.03-s001: Exiting on Dec 11, 2026 at 02:05:37 EST  (total: 00:00:01)
+Finding VCD file...
+./tb.vcd
+[2026-12-11 07:05:38 UTC] Opening EPWave...
+Done
